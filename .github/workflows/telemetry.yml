@@ -4,7 +4,7 @@ name: telemetry
 # Deliberately no `push` trigger: this job commits to main and would re-run on its own commit.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "30 18 * * *"   # 00:00 IST daily
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - run: pip install fonttools
+      - run: pip install fonttools lxml
 
       - name: Draw telemetry
         env:
